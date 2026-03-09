@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Genesis AI 一体化预览</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root {
+  color-scheme: dark;
+  --bg:#03050a;
+  --panel:#0d1524;
+  --grad:linear-gradient(120deg,#39f3ff,#8f5bff);
+  --text:#f7fbff;
+  --muted:#a6b4cc;
+  --accent:#56ffe7;
+  --danger:#ff5f8f;
+  --border:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Space Grotesk',system-ui,sans-serif;}
+body{background:radial-gradient(circle at top,rgba(63,192,255,.18),transparent 60%),var(--bg);color:var(--text);min-height:100vh;}
+header{position:sticky;top:0;background:rgba(3,5,10,.75);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--border);z-index:10;}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.08em;}
+.logo span{width:40px;height:40px;border-radius:14px;background:var(--grad);display:grid;place-items:center;}
+nav{display:flex;gap:14px;flex-wrap:wrap;}
+nav button{padding:8px 16px;border-radius:999px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;transition:.2s;}
+nav button.active,nav button:hover{color:var(--text);border-color:var(--border);background:rgba(255,255,255,.04);}
+main{max-width:1280px;margin:auto;padding:32px clamp(16px,4vw,48px) 120px;}
+.screen{display:none;animation:fade .4s ease;}
+.screen.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.section-card{border:1px solid var(--border);border-radius:32px;padding:48px;background:linear-gradient(135deg,rgba(14,27,48,.95),rgba(7,13,26,.85));box-shadow:0 30px 80px rgba(0,0,0,.45);margin-bottom:40px;}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center;}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.15);font-size:.9rem;color:var(--muted);}
+.cta{display:inline-flex;gap:14px;margin-top:32px;}
+.cta button{padding:12px 28px;border-radius:999px;border:none;font-weight:600;cursor:pointer;}
+.cta .primary{background:var(--grad);color:#051122;}
+.cta .ghost{border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--text);}
+.holo-card{position:relative;border-radius:26px;padding:28px;background:rgba(3,12,29,.95);border:1px solid rgba(86,255,231,.4);box-shadow:0 25px 60px rgba(66,255,231,.2);max-width:320px;margin:auto;text-align:left;}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:32px;}
+.metric{padding:20px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--border);}
+.metric span{color:var(--muted);font-size:.9rem;}
+.metric strong{display:block;font-size:1.8rem;margin-top:6px;}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0;}
+.filter-chip{padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);}
+.strategy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.strategy-card{padding:24px;border-radius:24px;background:rgba(7,12,22,.92);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:14px;}
+.strategy-card h3{margin-top:6px;}
+.kpis{display:flex;justify-content:space-between;gap:12px;}
+.kpis div{font-size:.85rem;color:var(--muted);}
+.kpis strong{display:block;font-size:1.2rem;color:var(--text);}
+.action{padding:12px;border-radius:14px;text-align:center;border:1px solid rgba(86,255,231,.4);color:var(--accent);margin-top:auto;cursor:pointer;}
+.dashboard-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,.05);text-align:left;}
+th{color:var(--muted);font-weight:500;}
+.alert{padding:16px;border-radius:18px;border:1px solid rgba(255,95,143,.25);background:rgba(255,95,143,.08);color:var(--danger);margin-bottom:18px;}
+.feed{display:flex;flex-direction:column;gap:14px;}
+.feed-item{padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06);}
+.feed-item .meta{color:var(--muted);font-size:.85rem;margin:4px 0;}
+.mobile-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px;}
+.mobile-card{border-radius:26px;border:1px solid rgba(255,255,255,.12);background:rgba(6,12,26,.9);padding:18px;height:420px;box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative;}
+.mobile-card h4{margin-bottom:10px;}
+@media (max-width:1024px){.dashboard-grid{grid-template-columns:1fr;}}
+@media (max-width:640px){header{flex-direction:column;gap:14px;}nav{justify-content:center;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span>G</span>Genesis AI</div>
+  <nav>
+    <button class="active" data-screen="landing">Landing</button>
+    <button data-screen="strategy">策略广场</button>
+    <button data-screen="dashboard">AI 控制台</button>
+  </nav>
+  <button class="cta primary" style="padding:10px 24px;">Connect Wallet</button>
+</header>
+<main>
+  <section class="screen active" id="landing">
+    <article class="section-card hero-grid">
+      <div>
+        <span class="badge">USDC In · AI Out</span>
+        <h1 style="font-size:clamp(2.4rem,4vw,3.6rem);margin:18px 0 16px;">免 KYC · 自托管 · AI 自动调仓</h1>
+        <p style="color:var(--muted);line-height:1.7;">Genesis AI 通过合成资产协议与 Session Key，帮助全球用户一键配置美股、黄金、加密资产。AI 大脑实时解析宏观事件、链上巨鲸行为与技术指标。</p>
+        <div class="cta">
+          <button class="primary">开始体验</button>
+          <button class="ghost">产品白皮书</button>
+        </div>
+        <div class="filters" style="margin-top:24px;">
+          <span class="filter-chip">AI 策略管家</span>
+          <span class="filter-chip">Pyth 毫秒喂价</span>
+          <span class="filter-chip">聚合流动性</span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;">
+        <div class="holo-card">
+          <small style="color:var(--muted);">AI Insight</small>
+          <h3 style="margin:10px 0;">Sentient Macro Mix</h3>
+          <p style="color:var(--accent);font-size:2rem;">+4.72%</p>
+          <p style="color:var(--muted);">今日建议：增持黄金 8%，对冲中东风险。</p>
+        </div>
+      </div>
+    </article>
+    <div class="metric-grid">
+      <div class="metric"><span>TVL</span><strong>$152M</strong><p style="color:var(--muted);margin-top:4px;">+18% (7d)</p></div>
+      <div class="metric"><span>策略执行成功率</span><strong>99.2%</strong><p style="color:var(--muted);margin-top:4px;">AI 自动执行</p></div>
+      <div class="metric"><span>策略数量</span><strong>64</strong><p style="color:var(--muted);margin-top:4px;">含 3rd-party 20+</p></div>
+    </div>
+    <div class="section-card" style="margin-top:48px;">
+      <h3>移动端视觉预览</h3>
+      <p style="color:var(--muted);margin-top:8px;">同时提供 WAP 版 Landing、策略广场、AI 控制台界面示意。</p>
+      <div class="mobile-preview">
+        <div class="mobile-card">
+          <h4>Landing</h4>
+          <p style="color:var(--muted);">上下滑动，查看核心卖点。</p>
+        </div>
+        <div class="mobile-card">
+          <h4>策略广场</h4>
+          <p style="color:var(--muted);">筛选 + 卡片式收益展示。</p>
+        </div>
+        <div class="mobile-card">
+          <h4>AI 控制台</h4>
+          <p style="color:var(--muted);">实时仓位、AI Feed 与告警。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="strategy">
+    <article class="section-card">
+      <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;">
+        <div>
+          <h2>策略广场丨智能推荐</h2>
+          <p style="color:var(--muted);margin-top:8px;">官方策略 + 第三方工作室，按资产、风险、收益筛选。</p>
+        </div>
+        <div class="filters">
+          <span class="filter-chip">风险：平衡</span>
+          <span class="filter-chip">资产：美股</span>
+          <span class="filter-chip">来源：AI 官方</span>
+          <span class="filter-chip">收益：7日 ≥ 5%</span>
+        </div>
+      </div>
+      <div class="strategy-grid" id="strategyGrid"></div>
+    </article>
+  </section>
+
+  <section class="screen" id="dashboard">
+    <article class="section-card">
+      <h2>AI 控制台丨实时仓位</h2>
+      <p style="color:var(--muted);margin:8px 0 24px;">支持人工干预、AI 自动执行、Session Key 风险监控。</p>
+      <div class="dashboard-grid">
+        <div>
+          <table>
+            <thead><tr><th>资产</th><th>方向</th><th>金额</th><th>PnL</th><th>状态</th></tr></thead>
+            <tbody id="holdingsTable"></tbody>
+          </table>
+        </div>
+        <div>
+          <div class="alert">⚠ Session Key 额度剩余 28% · 建议扩容</div>
+          <div class="feed" id="feed"></div>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+<script>
+const screens=document.querySelectorAll('.screen');
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelector('nav button.active').classList.remove('active');
+    btn.classList.add('active');
+    screens.forEach(sec=>sec.classList.toggle('active',sec.id===btn.dataset.screen));
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+const strategies=[
+  {name:'Sentient Macro Mix',tag:'AI 官方',risk:'平衡',roi7:'+8.4%',roi30:'+26.1%',followers:'12.4k',desc:'宏观事件解析 + 黄金/科技股对冲，适合稳健增值。'},
+  {name:'Whale Radar X',tag:'链上数据',risk:'进取',roi7:'+12.1%',roi30:'+32.5%',followers:'8.1k',desc:'捕捉 USDC 巨鲸入场，抢先布局加密指数与期货套保。'},
+  {name:'Quant Flow 77',tag:'技术策略',risk:'稳健',roi7:'+4.2%',roi30:'+14.9%',followers:'19.3k',desc:'基于 100+ 回测策略的参数自动调优，Gamma 中性。'}
+];
+const holdings=[
+  {asset:'NVDA Synthetic',side:'Long',amount:'$24,800',pnl:'+ $1,920',status:'Active'},
+  {asset:'XAU Hedge',side:'Long',amount:'$10,000',pnl:'+ $640',status:'Active'},
+  {asset:'BTC Basis',side:'Short',amount:'$7,500',pnl:'- $210',status:'调仓中'}
+];
+const feed=[
+  {title:'AI 调仓完成',time:'2 分钟前',detail:'Sentient Macro Mix 上调黄金仓位 8%。'},
+  {title:'合规提醒',time:'18 分钟前',detail:'检测到疑似受限地区访问，已自动拦截。'},
+  {title:'策略动态',time:'今日 09:10',detail:'Whale Radar X 捕捉 32M USDC 入金，准备增配科技股篮子。'}
+];
+const grid=document.getElementById('strategyGrid');
+if(grid){grid.innerHTML=strategies.map(s=>`
+  <article class="strategy-card">
+    <span class="badge">${s.tag}</span>
+    <span class="badge">风险：${s.risk}</span>
+    <h3>${s.name}</h3>
+    <p style="color:var(--muted);">${s.desc}</p>
+    <div class="kpis">
+      <div>7日收益<strong>${s.roi7}</strong></div>
+      <div>30日收益<strong>${s.roi30}</strong></div>
+      <div>跟单<strong>${s.followers}</strong></div>
+    </div>
+    <div class="action">Start with AI</div>
+  </article>
+`).join('');}
+const table=document.getElementById('holdingsTable');
+if(table){table.innerHTML=holdings.map(h=>`<tr><td>${h.asset}</td><td>${h.side}</td><td>${h.amount}</td><td>${h.pnl}</td><td>${h.status}</td></tr>`).join('');}
+const feedBox=document.getElementById('feed');
+if(feedBox){feedBox.innerHTML=feed.map(item=>`
+  <div class="feed-item">
+    <strong>${item.title}</strong>
+    <div class="meta">${item.time}</div>
+    <p>${item.detail}</p>
+  </div>
+`).join('');}
+</script>
+</body>
+</html>

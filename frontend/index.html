@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genesis AI Preview</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo"><span>G</span>Genesis AI</div>
+    <nav>
+      <a href="#landing" data-screen="landing" class="active">Landing</a>
+      <a href="#strategy" data-screen="strategy">策略广场</a>
+      <a href="#dashboard" data-screen="dashboard">AI 控制台</a>
+    </nav>
+    <button class="cta-btn">Connect Wallet</button>
+  </header>
+
+  <main>
+    <section class="screen active" id="landing">
+      <div class="hero">
+        <div>
+          <p class="badge">USDC In · AI Out</p>
+          <h1>全资产、免 KYC 的 AI 量化入口</h1>
+          <p>AI Agent 连接 Bloomerg、Pyth、链上巨鲸雷达，为你自动调仓全球资产。USDC 入金，一键跟随，私钥自托管。</p>
+          <div class="badges">
+            <span class="badge">AI 策略大脑</span>
+            <span class="badge">Session Key 自动执行</span>
+            <span class="badge">RWA / 美股 / 大宗</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="glow-ring"></div>
+          <div class="portfolio-card">
+            <h3>Genesis Portfolio</h3>
+            <div class="stat-card" style="background: transparent; padding: 0; border: none;">
+              <h4>今日收益</h4>
+              <div class="stat-value" style="color: var(--success);">+4.72%</div>
+              <p style="color: var(--text-dim); margin-top: 12px;">AI 提示：宏观避险 -> 增持黄金 8%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h4>受托资产 (TVL)</h4>
+          <div class="stat-value">$152M</div>
+          <p style="color: var(--text-dim);">+18.4% vs 上周</p>
+        </div>
+        <div class="stat-card">
+          <h4>策略执行成功率</h4>
+          <div class="stat-value">99.2%</div>
+          <p style="color: var(--text-dim);">涵盖美股 / Crypto / RWA</p>
+        </div>
+        <div class="stat-card">
+          <h4>合成资产池</h4>
+          <div class="stat-value">38</div>
+          <p style="color: var(--text-dim);">无国界访问 · 零 KYC</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="strategy">
+      <div class="glas-panel" style="margin-bottom: 32px;">
+        <h2>策略广场</h2>
+        <p style="color: var(--text-dim);">官方 AI 策略 + 第三方量化工作室入驻，按风险 / 资产分类浏览。</p>
+        <div class="filters">
+          <div class="filter-pill">风险：全</div>
+          <div class="filter-pill">资产：All</div>
+          <div class="filter-pill">来源：AI 官方</div>
+          <div class="filter-pill">收益：7日 &gt; 5%</div>
+        </div>
+        <div class="strategy-grid"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="dashboard">
+      <div class="dashboard-layout">
+        <div class="glas-panel">
+          <h2>智能仓位</h2>
+          <p style="color: var(--text-dim);">实时同步链上，支持人工干预 / AI 自动执行。</p>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>资产</th>
+                <th>方向</th>
+                <th>金额</th>
+                <th>PnL</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody class="holdings-body"></tbody>
+          </table>
+        </div>
+        <div class="glas-panel">
+          <h2>AI Feed & 告警</h2>
+          <div class="alert-card">
+            ⚠️ Session Key 额度剩余 28% · 点击扩容
+          </div>
+          <div class="activity-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

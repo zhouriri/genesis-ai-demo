@@ -1,0 +1,24 @@
+{
+  "project": {
+    "name": "",
+    "goal": "",
+    "success_criteria": [],
+    "constraints": [],
+    "tech_stack": [],
+    "timeline": ""
+  },
+  "phases": [
+    {"name": "discovery", "status": "todo", "owner": "strategy"},
+    {"name": "prd", "status": "todo", "owner": "product"},
+    {"name": "design", "status": "todo", "owner": "design"},
+    {"name": "frontend", "status": "todo", "owner": "frontend"},
+    {"name": "backend", "status": "todo", "owner": "backend"},
+    {"name": "qa", "status": "todo", "owner": "qa"},
+    {"name": "devops", "status": "todo", "owner": "devops"},
+    {"name": "acceptance", "status": "todo", "owner": "orchestrator"}
+  ],
+  "deliverables": [],
+  "decisions": [],
+  "risks": [],
+  "log": []
+}
